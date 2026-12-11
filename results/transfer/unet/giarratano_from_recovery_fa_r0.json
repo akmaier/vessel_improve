@@ -1,0 +1,21 @@
+{
+ "code_version": "a9df0cee54f6",
+ "source": "recovery_fa",
+ "dataset": "giarratano",
+ "round": 0,
+ "tag": "unet",
+ "threshold": 0.2,
+ "scale_factor": 2.8284271247461903,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 11,
+ "test_mean": {
+  "auc": 0.9290570725020469,
+  "ap": 0.8834518503947973,
+  "dice": 0.753476926041332,
+  "cldice": 0.7912400963704763,
+  "fpr_bg": 0.08046592780378707,
+  "cl_prec": 0.9042849235985511,
+  "cl_rec": 0.9423707815544922,
+  "cl_f1": 0.9167949101836261
+ }
+}

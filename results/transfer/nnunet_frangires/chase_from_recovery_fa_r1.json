@@ -1,0 +1,22 @@
+{
+ "code_version": "25cae0e897e3",
+ "source": "recovery_fa",
+ "dataset": "chase",
+ "round": 1,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.103,
+ "scale_factor": 0.5946035575013606,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 6,
+ "test_mean": {
+  "auc": 0.9641912658284535,
+  "ap": 0.7985235304528794,
+  "dice": 0.6918053263035436,
+  "cldice": 0.7971044493818381,
+  "fpr_bg": 0.016836234955317764,
+  "cl_prec": 0.7564143335157464,
+  "cl_rec": 0.7322589295972753,
+  "cl_f1": 0.7404058379272361
+ }
+}

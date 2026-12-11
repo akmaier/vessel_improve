@@ -1,0 +1,22 @@
+{
+ "code_version": "cf68fb933a59",
+ "source": "recovery_fa",
+ "dataset": "giarratano",
+ "round": 3,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.848,
+ "scale_factor": 2.8284271247461903,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 11,
+ "test_mean": {
+  "auc": 0.9391970309561077,
+  "ap": 0.9225454131398959,
+  "dice": 0.28614875190442407,
+  "cldice": 0.33923210170763984,
+  "fpr_bg": 0.0005434600546126712,
+  "cl_prec": 0.9970916948376162,
+  "cl_rec": 0.4573249519475498,
+  "cl_f1": 0.6163520260319462
+ }
+}

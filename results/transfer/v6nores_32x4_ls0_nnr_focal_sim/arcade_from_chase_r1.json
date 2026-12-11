@@ -1,0 +1,21 @@
+{
+ "code_version": "bee6bc8381d0",
+ "source": "chase",
+ "dataset": "arcade",
+ "round": 1,
+ "tag": "v6nores_32x4_ls0_nnr_focal_sim",
+ "threshold": 0.71,
+ "scale_factor": 0.6802297928430544,
+ "scale": "label-free (k from the source)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.9378418495294273,
+  "ap": 0.23752891428020972,
+  "dice": 0.373346134190807,
+  "cldice": 0.31917684348520853,
+  "fpr_bg": 0.06539820436357431,
+  "cl_prec": 0.17165517288330356,
+  "cl_rec": 0.821397362364356,
+  "cl_f1": 0.2788279171322595
+ }
+}

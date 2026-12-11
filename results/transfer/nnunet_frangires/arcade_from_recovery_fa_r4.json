@@ -1,0 +1,22 @@
+{
+ "code_version": "25cae0e897e3",
+ "source": "recovery_fa",
+ "dataset": "arcade",
+ "round": 4,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.562,
+ "scale_factor": 0.8408964152537146,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.9093534175897107,
+  "ap": 0.2517145798567376,
+  "dice": 0.2931829722928628,
+  "cldice": 0.22891331801969106,
+  "fpr_bg": 0.10892568193713072,
+  "cl_prec": 0.11720019299669085,
+  "cl_rec": 0.8482331518953866,
+  "cl_f1": 0.2022004901202982
+ }
+}

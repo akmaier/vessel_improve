@@ -1,0 +1,22 @@
+{
+ "code_version": "b18271c71624",
+ "source": "chase",
+ "dataset": "cornea_fau",
+ "round": 1,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.699,
+ "scale_factor": 4.756828460010884,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 10,
+ "test_mean": {
+  "auc": 0.8256888071983916,
+  "ap": 0.411552337055593,
+  "dice": 0.427800404707008,
+  "cldice": 0.4215082955056979,
+  "fpr_bg": 0.03348373275722341,
+  "cl_prec": 0.46369295379272674,
+  "cl_rec": 0.7123508210697158,
+  "cl_f1": 0.5446114849109227
+ }
+}

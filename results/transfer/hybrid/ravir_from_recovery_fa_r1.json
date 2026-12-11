@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "recovery_fa",
+ "dataset": "ravir",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.602,
+ "scale_factor": 0.8190063002082487,
+ "scale": "label-free (k from the source)",
+ "n_test": 5,
+ "test_mean": {
+  "auc": 0.8754905016103323,
+  "ap": 0.5794413169715995,
+  "dice": 0.49882821977412456,
+  "cldice": 0.4871107341601516,
+  "fpr_bg": 0.19978098377877435,
+  "cl_prec": 0.3183117307263041,
+  "cl_rec": 0.7668872569899537,
+  "cl_f1": 0.4325048531118707
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "recovery_fa",
+ "dataset": "stare",
+ "round": 2,
+ "tag": "unet",
+ "threshold": 0.369,
+ "scale_factor": 1.0864272337258898,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.8790849852181687,
+  "ap": 0.2866770434611925,
+  "dice": 0.47541492283220227,
+  "cldice": 0.6717466152315972,
+  "fpr_bg": 0.1472935178442571,
+  "cl_prec": 0.5896202172532798,
+  "cl_rec": 0.8412119587907219,
+  "cl_f1": 0.691827407525851
+ }
+}

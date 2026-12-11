@@ -1,0 +1,99 @@
+% Visual abstract (draft). FAU colours from lme.tf.fau.de (FAU-Col-* CSS variables).
+% Images: public datasets only (HRF, RECOVERY-FA, OCTA-500, CCM).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}\usepackage{sansmath}\sansmath
+\usetikzlibrary{positioning,shadows,shadows.blur,arrows.meta,calc,fit}
+
+\definecolor{faublau}{HTML}{04316A}
+\definecolor{faudunkel}{HTML}{041E42}
+\definecolor{faublau62}{HTML}{617DA1}
+\definecolor{faublau25}{HTML}{C0CBDA}
+\definecolor{faublau12}{HTML}{D3DCF2}
+\definecolor{tfmetal}{HTML}{8C9FB1}
+\definecolor{tfmetal25}{HTML}{E2E7EB}
+\definecolor{tfdunkel}{HTML}{2F586E}
+\definecolor{tfdunkel12}{HTML}{E4E9EC}
+\definecolor{fauschwarz}{HTML}{1A1A1A}
+
+\tikzset{
+  card/.style={rounded corners=4pt, draw=faublau25, fill=white, line width=0.6pt,
+               drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, opacity=0.22, fill=faudunkel}},
+  block/.style={card, fill=#1, draw=none, text=white, font=\bfseries\small, align=center,
+                minimum height=1.25cm, minimum width=2.5cm},
+  panel/.style={rounded corners=5pt, fill=#1, draw=faublau25, line width=0.6pt,
+               drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.25, fill=faudunkel}},
+  img/.style={inner sep=0pt, draw=white, line width=1pt},
+  flow/.style={-{Latex[length=2.6mm]}, line width=1.4pt, draw=faublau62},
+  lbl/.style={font=\scriptsize, text=faudunkel, align=center},
+  head/.style={font=\bfseries\normalsize, text=faublau},
+}
+\newcommand{\tile}[3][1.35cm]{\node[img] (#2) {\includegraphics[width=#1]{data/#3.png}};}
+
+\pgfdeclarelayer{panels}\pgfsetlayers{panels,main}
+\begin{document}
+\begin{tikzpicture}[node distance=6mm]
+
+% ---------------- title band ----------------
+\coordinate (title) at (0,0); \coordinate (title south west) at (0,-0.5);
+
+% ---------------- column 1: modalities ----------------
+\node[head, anchor=north west] (h1) at ($(title south west)+(0.15,-0.35)$) {Many modalities};
+\matrix[anchor=north west, column sep=1.5mm, row sep=1.5mm] (mods) at ($(h1.south west)+(0,-0.15)$) {
+  \node[img]{\includegraphics[width=1.55cm]{data/hrf_input.png}}; &
+  \node[img]{\includegraphics[width=1.55cm]{data/recovery_fa_input.png}}; \\
+  \node[img]{\includegraphics[width=1.55cm]{data/octa500_6m_input.png}}; &
+  \node[img]{\includegraphics[width=1.55cm]{data/ccm_input.png}}; \\
+};
+\node[lbl, below=1mm of mods] (modl) {fundus $\cdot$ FA $\cdot$ OCTA $\cdot$ confocal\\[-1pt]+ X-ray angiography, \dots};
+\begin{pgfonlayer}{panels}
+  \node[panel=faublau12, fit=(h1)(mods)(modl), inner sep=5pt] (c1) {};
+\end{pgfonlayer}
+
+% ---------------- column 2: pipeline ----------------
+\node[head, anchor=north west] (h2) at ($(c1.north east)+(0.55,-0.08)$) {Fu's full method};
+\node[img, anchor=north west] (x) at ($(h2.south west)+(0,-0.45)$) {\includegraphics[width=1.45cm]{data/hrf_input.png}};
+\node[lbl, below=0.5mm of x] {$x$};
+\node[block=faublau, right=5mm of x] (pnet) {preprocessing\\net $g_\theta$};
+\node[img, right=5mm of pnet] (u) {\includegraphics[width=1.45cm]{data/hrf_pre.png}};
+\node[lbl, below=0.5mm of u] {$u \approx x$};
+\node[block=tfdunkel, right=5mm of u] (frangi) {Frangi-Net\\[-1pt]{\mdseries\scriptsize known operator}};
+\node[img, right=5mm of frangi] (y) {\includegraphics[width=1.45cm]{data/hrf_label.png}};
+\node[lbl, below=0.5mm of y] {vessels};
+\draw[flow] (x) -- (pnet); \draw[flow] (pnet) -- (u); \draw[flow] (u) -- (frangi); \draw[flow] (frangi) -- (y);
+
+% the two ways to impose the identity
+\node[card, fill=faublau12, below=9mm of pnet, xshift=-0.9cm, text width=4.1cm, align=center, font=\small] (arch)
+  {\textbf{in the architecture}\\[2pt] \mbox{$u = x + f_\theta(x)$}\\[1pt]{\scriptsize explicit Euler step}};
+\node[card, fill=tfmetal25, right=4mm of arch, text width=4.1cm, align=center, font=\small] (loss)
+  {\textbf{in the loss}\\[2pt] \mbox{$\ell(u) + \tfrac{\lambda}{2}\lVert u - x\rVert^2$}\\[1pt]{\scriptsize implicit Euler step, $\eta = 1/\lambda$}};
+\node[font=\bfseries\Large, text=faublau] at ($(arch.east)!0.5!(loss.west)$) {$\equiv$};
+\node[lbl, below=1.5mm of $(arch.south)!0.5!(loss.south)$, text width=8.6cm] (prop)
+  {\mbox{$\textstyle u^\ast = x - \frac{1}{\lambda}\nabla\ell(u^\ast) = \operatorname{prox}_{\ell/\lambda}(x)$}\\
+   the residual connection emerges from the derivative of the loss};
+\draw[-{Latex[length=2mm]}, dashed, line width=0.9pt, draw=faublau62] (pnet.south) -- ($(arch.north east)!0.5!(loss.north west)+(0,0.05)$);
+\begin{pgfonlayer}{panels}
+  \node[panel=white, fit=(h2)(x)(y)(arch)(loss)(prop), inner sep=6pt] (c2) {};
+\end{pgfonlayer}
+
+% ---------------- column 3: findings ----------------
+\node[head, anchor=north west] (h3) at ($(c2.north east)+(0.55,-0.08)$) {Findings};
+\node[card, fill=white, anchor=north west, text width=3.4cm, font=\scriptsize, align=left] (f1) at ($(h3.south west)+(0,-0.2)$)
+  {\textbf{\color{faublau}In-domain}\\ the identity prior is not needed for Dice};
+\node[card, fill=white, below=3mm of f1, text width=3.4cm, font=\scriptsize, align=left] (f2)
+  {\textbf{\color{faublau}Unseen modality}\\ known operator transfers; competitive with nnU-Net on fundus};
+\node[card, fill=white, below=3mm of f2, text width=3.4cm, font=\scriptsize, align=left] (f3)
+  {\textbf{\color{faublau}Open gap}\\ label-free scale estimate};
+\begin{pgfonlayer}{panels}
+  \node[panel=faublau12, fit=(h3)(f1)(f2)(f3), inner sep=5pt] (c3) {};
+\end{pgfonlayer}
+
+% title band spanning all columns
+\path let \p1=(c1.west), \p2=(c3.east) in
+  node[anchor=south west, fill=faublau, text=white, font=\bfseries\large, minimum height=0.95cm,
+       inner xsep=8pt, text width=\x2-\x1-16pt, rounded corners=3pt,
+       drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, opacity=0.22, fill=faudunkel}]
+  at ($(c1.west |- c3.north)+(0,0.25)$)
+  {The identity is a known operator\hfill{\normalsize\mdseries residual connection $\equiv$ similarity loss}};
+\end{tikzpicture}
+\end{document}

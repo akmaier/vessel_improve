@@ -1,0 +1,21 @@
+{
+ "code_version": "8a61eb80f1ab",
+ "source": "chase",
+ "dataset": "ravir",
+ "round": 3,
+ "tag": "hybrid",
+ "threshold": 0.677,
+ "scale_factor": 1.1440055887010023,
+ "scale": "label-free (k from the source)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9162241004857373,
+  "ap": 0.6911913720231645,
+  "dice": 0.6232929961586477,
+  "cldice": 0.5952810602304448,
+  "fpr_bg": 0.052556327332904544,
+  "cl_prec": 0.4659934130791674,
+  "cl_rec": 0.7052071343729155,
+  "cl_f1": 0.5443145321509348
+ }
+}

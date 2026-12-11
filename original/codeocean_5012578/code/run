@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -ex
+
+# This is the master script for the capsule. When you click "Reproducible Run", the code in this file will execute.
+# You can choose to only run the testing procedure by commenting out the line: 'python -u "train.py'.
+# The training process is also reproducible but would take some more time.
+# A pretrained model is uploaded in folder /data/ckpt/
+
+#python -u "/code/Frangi-Net-vanilla/train.py"
+#python -u "/code/Frangi-Net-vanilla/test.py"
+
+#python -u "/code/Frangi-Net+guided-filter-layer/train.py"
+python -u "/code/Frangi-Net+guided-filter-layer/test.py"

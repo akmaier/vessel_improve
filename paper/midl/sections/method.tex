@@ -1,0 +1,100 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Fu's full method}
+\label{sec:fu}
+
+Fu's full method combines a preprocessing net $N_\theta$ with Frangi-Net \citep{fu2018frangi,fu2020lesson,fu2026known} (Figure~\ref{fig:overview}). Frangi-Net computes vesselness from multiscale Hessians,
+$H_\sigma(u)=\sigma^2[\partial_{ij}(G_\sigma*u)]_{i,j=1}^{2}$,
+following \citet{frangi1998multiscale}. Fu's original configuration learns the kernels; both revised forms use fixed analytic, zero-mean kernels, reflect padding, label-free contrast calibration on source training images with a positive floor, and a learned monotone head mapping vesselness to a logit. Inspection of intermediate images identified these corrections.
+
+Common preprocessing uses single-channel $[0,1]$ images (colour fundus: green channel), a 1--99 percentile stretch within the field of view (FOV), and polarity from imaging physics (vessels bright on dark). Nearest-value filling outside the eroded FOV and loss/prediction margins suppress boundary artefacts. Source images are resampled to 3\,px vessel width; Section~\ref{sec:experiments} defines target scaling. For strongly downsampled inputs, optional \texttt{p-res} evaluates the preprocessing net and smallest filter scale at up to twice the model-grid resolution.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/overview}
+\caption{(a) Fu's full method: input $x$, preprocessing net $N_\theta$, image $u$, and Frangi-Net (known operator; Hessian scales $\sigma\in[0.5,4]$\,px). (b) Modality groups: fundus, ultra-widefield (UWF) fundus, UWF fluorescein angiography, infrared scanning-laser ophthalmoscopy (IR-SLO), OCT angiography, corneal confocal microscopy, X-ray coronary angiography, and simulated X-ray angiography; protocols: in-domain and one-to-one transfer. The IR-SLO thumbnail is adapted from \citet{burke2024sloctolyzer}.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{The identity as a known operator}
+\label{sec:identity}
+
+For a fixed differentiable downstream segmentation mapping $S$, let
+$\ell(u)=\mathcal L_{\mathrm{seg}}(S(u),y)$ and
+$J_\lambda(u;x)=\ell(u)+\frac{\lambda}{2}\|u-x\|_2^2$.
+The same preprocessing net $N_\theta$ gives $u=x+N_\theta(x)$ or $u=N_\theta(x)$, with losses
+\begin{equation}
+\begin{aligned}
+L_{\mathrm{res}}(\theta)
+ &=\ell(x+N_\theta(x)),\\
+L_{\mathrm{sim}}(\theta)
+ &=\underbrace{\ell(N_\theta(x))}_{\text{task term}}
+ +\underbrace{\frac{\lambda}{2}\|N_\theta(x)-x\|_2^2}_{\text{identity term}}.
+\end{aligned}
+\label{eq:losses}
+\end{equation}
+Experiments instantiate $S$ as Frangi-Net.
+
+\begin{proposition}[Reparametrization]
+\label{prop:reparametrization}
+For output coordinates $u=x+N_\theta(x)$,
+\begin{equation}
+J_\lambda(x+N_\theta(x);x)
+=L_{\mathrm{res}}(\theta)+\frac{\lambda}{2}\|N_\theta(x)\|_2^2.
+\label{eq:reparametrization}
+\end{equation}
+The unpenalized residual model is therefore the $\lambda=0$ case after reparametrization.
+\end{proposition}
+\begin{proof}
+Substitute $u-x=N_\theta(x)$ into $J_\lambda$.
+\end{proof}
+
+Unrestricted direct and residual maps have equal capacity; a fixed network class $\mathcal N$ equals $\operatorname{Id}+\mathcal N$ only if closed under adding/subtracting the identity. The direct form must represent the identity to attain $u=x$; this alone does not ensure class equality.
+
+\begin{proposition}[Residual structure from the loss derivative]
+\label{prop:proximal}
+Let $\ell:\mathbb R^d\to\mathbb R$ have an $L$-Lipschitz gradient. For $\lambda>L$ and $\eta=1/\lambda$, the unique minimizer of $J_\lambda$ satisfies
+\begin{equation}
+u^\star_\lambda
+=\operatorname*{arg\,min}_u J_\lambda(u;x)
+=\operatorname{prox}_{\eta\ell}(x)
+=x-\eta\nabla\ell(u^\star_\lambda).
+\label{eq:proximal}
+\end{equation}
+This implicit Euler step for $\dot u=-\nabla\ell(u)$ differs from the explicit step $u_{\mathrm{exp}}=x-\eta\nabla\ell(x)$ by $O(\eta^2)$ as $\eta\to0$.
+\end{proposition}
+\begin{proof}
+$J_\lambda$ is $(\lambda-L)$-strongly convex and coercive. Stationarity gives Equation~\eqref{eq:proximal}. With $\delta=\|u^\star_\lambda-x\|_2$, Lipschitz continuity yields
+$\delta\leq\eta\|\nabla\ell(x)\|_2+\eta L\delta$, hence
+\[
+\|u^\star_\lambda-u_{\mathrm{exp}}\|_2
+\leq\eta L\delta
+\leq\frac{\eta^2L}{1-\eta L}\|\nabla\ell(x)\|_2.
+\]
+\end{proof}
+
+For convex $\ell$, the proximal characterization holds for all $\lambda>0$ \citep{parikh2014proximal}. A residual block gives the explicit step when $N_\theta(x)=-\eta\nabla\ell(x)$. Neither proposition requires Frangi-Net: classic Frangi filtering, U-Net, or a frozen foundation model may replace $S$ under the composite-loss assumptions; nonsmooth cases require separate treatment.
+
+\begin{remark}[Initialization and finite-time training]
+Initialization near $N_{\theta_0}(x)=0$ places residual outputs near $x$. Ideal image-space gradient flow at $t$ and the proximal path with $\lambda=1/t$ agree to first order but have different quadratic spectral filters \citep{ali2019continuous}.
+\end{remark}
+
+Figure~\ref{fig:identity_ops} depicts both identity formulations. Maximum-error and expected-error bounds concern exactly embedded known operators \citep{maier2019learning,maier2026deep}; soft penalties or unrestricted residual pathways need not inherit tighter bounds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/identity_ops}
+\caption{Identity in architecture and objective.
+(a) $u=x+N_\theta(x)$ with $L_{\mathrm{res}}(\theta)=\ell(x+N_\theta(x))$.
+(b) $u=N_\theta(x)$ with $L_{\mathrm{sim}}(\theta)=\ell(N_\theta(x))+\frac{\lambda}{2}\|N_\theta(x)-x\|_2^2$ (task and identity terms), where $\ell(u)=\mathcal L_{\mathrm{seg}}(S(u),y)$.
+(c) For a strictly convex quadratic loss, image-space paths of $u$ from $x$: blue ($L_{\mathrm{res}}$), ideal gradient flow; red ($L_{\mathrm{sim}}$), per-image minimizers. Start, initial direction $-\nabla\ell(x)$, and limiting target $\arg\min\ell$ coincide, but intermediate paths generally differ.}
+\label{fig:identity_ops}
+\end{figure}
+
+\subsection{Training configurations}
+\label{sec:configurations}
+
+Fu's original configuration follows the publication. Both revised forms use a preprocessing net with 32 base channels and four levels: $(u,\lambda_s)=(x+N_\theta(x),0)$ for Revised Fu (residual), and $(N_\theta(x),0.1)$ for Revised Fu (similarity), with $\lambda_s=\lambda$ in Equation~\eqref{eq:losses}. Training uses Adam with $168\times168$ patches, batch $50$, $12{,}000$ steps, and polynomial decay (exponent $0.9$) from a base learning rate of $5\times10^{-5}$ ($20\times$ for the preprocessing net). Augmentation comprises arbitrary rotations, scaling ($0.7$--$1.4$), mirroring, Gaussian noise, blur, brightness, contrast, low resolution, gamma and inverted gamma. Fu's vessel-width-weighted focal loss uses $\alpha=0.9$, $\gamma=2$, and vessel-pixel weight $w(d)=\min\{5,\max[1,(0.18d)^{-1}]\}$ for local vessel diameter $d$ \citep{fu2020lesson}. Final weights are evaluated without early stopping; inference averages four mirror configurations.
+
+Frangi-Net uses Fu's fixed, zero-mean Hessian kernels, $c$ calibrated on training images, a monotone head and reflective padding. For strongly downsampled sources, the preprocessing net runs at up to $2\times$ resolution. The similarity loss includes pixels outside the FOV with weight $1$. The ablation adds $u=N_\theta(x)$, $\lambda_s=0$ (without identity), keeping other settings fixed. U-Net uses our common pipeline; nnU-Net uses ResEnc M, 2-D, its own pipeline, and 250 epochs \citep{isensee2024revisited}. Fu's nnU-Net applies Fu's design within nnU-Net's pipeline (Section~\ref{sec:experiments}).

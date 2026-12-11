@@ -1,0 +1,28 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\paragraph{Datasets and splits.}
+We study 18 labelled 2-D datasets in eight modality groups: seven imaging modalities and simulated X-ray angiography (Figure~\ref{fig:overview}). CHASE\_DB1 \citep{fraz2012ensemble} and RECOVERY-FA19 \citep{ding2020novel} are sources because all six methods, including Fu's nnU-Net, have complete five-round in-domain results. Targets include OCTA-500 (6\,mm) \citep{li2024octa500}, ARCADE \citep{popov2024arcade}, CCM-Seg \citep{qiao2026annotated}, in-house corneal confocal images with sub-basal nerve centerline annotations, and simulated X-ray angiograms rendered from ImageCAS CT volumes \citep{zeng2023imagecas}. The responsible ethics committee approved use of the in-house corneal confocal data; its name and approval number will be given in the final version.
+
+Released test sets are retained with five seeds; otherwise, five-fold cross-validation groups subjects or patients where applicable. A round denotes a seed or fold.
+
+\paragraph{One-to-one transfer.}
+Models trained in-domain on one source transfer unchanged to the other 17 datasets ($2\times17=34$ transfers per method), pairing source round $k$ with target round-$k$ test splits. Parameters, including Frangi-Net calibration, and source validation-optimal thresholds remain fixed. Target annotations serve only evaluation.
+
+\paragraph{Label-free target scale matching.}
+The source median vessel width $w_s$ is computed from $2D-1$ on the reference skeleton ($D$: distance transform). Source and target ridge scales $\sigma_s^\star$ and $\sigma_t^\star$ maximise the $\gamma$-normalized Hessian ridge response \citep{lindeberg1998edge}. Source quantities use source training images; target scale selection uses unlabeled images. Expressing source width and ridge scale in the same native pixel coordinates, define
+\begin{equation}
+\rho_s=\frac{w_s}{\sigma_s^\star},
+\qquad
+\widehat w_{t\mid s}=\rho_s\sigma_t^\star,
+\qquad
+a_{s\to t}=\frac{w_s^{\mathrm{model}}}{\widehat w_{t\mid s}},
+\label{eq:scale_matching}
+\end{equation}
+where $w_s^{\mathrm{model}}$ is the source model's input-grid vessel width. Resizing targets by $a_{s\to t}$ matches their estimated width to the source training scale without target labels; the common pipeline uses $w_s^{\mathrm{model}}=3$\,px.
+
+\paragraph{Fu's nnU-Net baseline.}
+Fu's nnU-Net retains the design and Frangi-Net settings but uses nnU-Net v2's self-configured pipeline with a residual-encoder U-Net M preprocessing net \citep{isensee2021nnunet,isensee2024revisited}. Native-grid inputs are z-scored; Frangi-Net scales are rescaled accordingly. The preprocessing net has one output channel and a zero-initialised last layer, with $u=x+N_\theta(x)$. Training uses $512\times512$ patches, batch $13$, Nesterov SGD (momentum $0.99$), initial learning rate $10^{-2}$ with polynomial decay, $250$ epochs of $250$ iterations, Dice plus cross-entropy loss, and default nnU-Net augmentation. Inference uses sliding windows and mirroring. Deep supervision is omitted because Frangi-Net lacks lower-resolution outputs; plain nnU-Net retains it. Frangi-Net runs in \texttt{fp32} outside mixed precision with numerically equivalent separable kernels. No similarity loss is used. The five rounds, thresholds and transfer protocol are unchanged; nnU-Net comparisons concern pipelines as well as architectures.
+
+\paragraph{Metrics.}
+Primary metrics inside the FOV are Dice, or centerline F1 (clF1; two-pixel tolerance) for in-house cornea. Tables give mean $\pm$ SD over five rounds. Transfer summaries in Tables~\ref{tab:transfer_chase}, \ref{tab:transfer_recovery}, and~\ref{tab:ablation} average primary metrics over the 17 targets within each round, then report mean $\pm$ SD over rounds. In-domain evaluations use $n=28$ for CHASE\_DB1 and $n=8$ for RECOVERY-FA19.

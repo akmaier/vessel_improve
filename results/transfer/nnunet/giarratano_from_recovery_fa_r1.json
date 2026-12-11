@@ -1,0 +1,22 @@
+{
+ "code_version": "8a61eb80f1ab",
+ "source": "recovery_fa",
+ "dataset": "giarratano",
+ "round": 1,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.123,
+ "scale_factor": 2.8284271247461903,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 11,
+ "test_mean": {
+  "auc": 0.9288233832873604,
+  "ap": 0.920867216318685,
+  "dice": 0.8255164635284601,
+  "cldice": 0.8619577354936809,
+  "fpr_bg": 0.05261989291850104,
+  "cl_prec": 0.965468779798989,
+  "cl_rec": 0.9381301677141086,
+  "cl_f1": 0.9500120701243463
+ }
+}

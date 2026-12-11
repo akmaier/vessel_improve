@@ -1,0 +1,21 @@
+{
+ "code_version": "5911f4569eb3",
+ "source": "recovery_fa",
+ "dataset": "drive",
+ "round": 4,
+ "tag": "unet",
+ "threshold": 0.593,
+ "scale_factor": 1.4142135623730951,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.8499647575737963,
+  "ap": 0.36383957716058246,
+  "dice": 0.4735522992771499,
+  "cldice": 0.5919250647622746,
+  "fpr_bg": 0.1808447117771248,
+  "cl_prec": 0.6101317702612892,
+  "cl_rec": 0.6796971694291223,
+  "cl_f1": 0.6404294890044475
+ }
+}

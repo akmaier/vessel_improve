@@ -1,0 +1,22 @@
+{
+ "code_version": "abfac17605b4",
+ "source": "chase",
+ "dataset": "drive",
+ "round": 4,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.032,
+ "scale_factor": 2.378414230005442,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9664940922416692,
+  "ap": 0.8578195984349571,
+  "dice": 0.7798309433007616,
+  "cldice": 0.8112377681197916,
+  "fpr_bg": 0.010502916860683772,
+  "cl_prec": 0.9166239414768973,
+  "cl_rec": 0.8713301147377979,
+  "cl_f1": 0.8929695298630903
+ }
+}

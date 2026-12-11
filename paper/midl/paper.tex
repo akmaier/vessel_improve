@@ -1,0 +1,63 @@
+% MIDL 2027 full paper, submission 387. Built from midl-fullpaper.tex.
+\documentclass{midl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{graphicx}
+% placeholder for figures not drawn yet
+\let\oldincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{\IfFileExists{#2.pdf}{\oldincludegraphics[#1]{#2}}{\fbox{\parbox[c][2.5cm]{0.9\linewidth}{\centering\textcolor{red}{[figure #2 in preparation]}}}}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shadows,arrows.meta,calc,fit}
+
+% placeholders filled locally from results/ (never written by hand)
+\newcommand{\res}[3]{\ifcsname res@#1@#2@#3\endcsname\csname res@#1@#2@#3\endcsname\else\textcolor{red}{[\,?\,]}\message{RES-PENDING: #1/#2/#3}\fi}
+\input{numbers}
+\InputIfFileExists{tables/counts}{}{}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\jmlrvolume{-- Under Review}
+\jmlryear{2027}
+\jmlrworkshop{Full Paper -- MIDL 2027 submission}
+\editors{Under Review for MIDL 2027}
+
+\input{sections/title}
+
+\midlauthor{\Name{Andreas Maier\nametag{$^{1}$}},
+\Name{Sheethal Bhat\nametag{$^{1}$}},
+\Name{Daniel Mosig\nametag{$^{1}$}},
+\Name{Timo Tischer\nametag{$^{2}$}},
+\Name{Benedikt Kleinsasser\nametag{$^{2}$}},
+\Name{Martin Schicht\nametag{$^{2}$}},
+\Name{Elke L{\"u}tjen-Drecoll\nametag{$^{2}$}},
+\Name{Siming Bayer\nametag{$^{1}$}}\\
+\addr $^{1}$ Pattern Recognition Lab, Friedrich-Alexander-Universit{\"a}t Erlangen-N{\"u}rnberg, Germany\\
+\addr $^{2}$ Institute of Functional and Clinical Anatomy, Friedrich-Alexander-Universit{\"a}t Erlangen-N{\"u}rnberg, Germany\\
+\addr Corresponding author: \Email{andreas.maier@fau.de}}
+
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+
+\begin{keywords}
+known operator learning, residual connection, similarity loss,
+cross-modality reuse, vessel segmentation, Frangi-Net
+\end{keywords}
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+
+\bibliography{refs}
+
+\input{sections/appendix}
+
+\end{document}

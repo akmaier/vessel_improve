@@ -1,0 +1,22 @@
+{
+ "code_version": "cf68fb933a59",
+ "source": "recovery_fa",
+ "dataset": "rossa",
+ "round": 3,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.848,
+ "scale_factor": 2.3784142300054425,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 100,
+ "test_mean": {
+  "auc": 0.9705749021041931,
+  "ap": 0.8477561427849569,
+  "dice": 0.7143044509411618,
+  "cldice": 0.634556702890753,
+  "fpr_bg": 0.05755942804813588,
+  "cl_prec": 0.5212473858144561,
+  "cl_rec": 0.995638306857458,
+  "cl_f1": 0.6798894689743551
+ }
+}

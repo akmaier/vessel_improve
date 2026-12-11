@@ -1,0 +1,22 @@
+{
+ "code_version": "5911f4569eb3",
+ "source": "recovery_fa",
+ "dataset": "imagecas",
+ "round": 2,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.43,
+ "scale_factor": 0.5946035575013606,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 3085,
+ "test_mean": {
+  "auc": 0.9195121688678954,
+  "ap": 0.5306526618034896,
+  "dice": 0.44482235863727654,
+  "cldice": 0.5558758738006035,
+  "fpr_bg": 0.008393635398495405,
+  "cl_prec": 0.5644809275612082,
+  "cl_rec": 0.5700422650084369,
+  "cl_f1": 0.5338808039680093
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "code_version": "a9df0cee54f6",
+ "source": "recovery_fa",
+ "dataset": "imagecas",
+ "round": 4,
+ "tag": "hybrid",
+ "threshold": 0.615,
+ "scale_factor": 0.34434973095766197,
+ "scale": "label-free (k from the source)",
+ "n_test": 3084,
+ "test_mean": {
+  "auc": 0.5074012278159359,
+  "ap": 0.03879223145217984,
+  "dice": 0.0743761455138834,
+  "cldice": 0.10696094309834195,
+  "fpr_bg": 0.9847486208477573,
+  "cl_prec": 0.02297807101513909,
+  "cl_rec": 0.0423683708288379,
+  "cl_f1": 0.025947421839421655
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "dca1",
+ "round": 1,
+ "tag": "unet",
+ "threshold": 0.668,
+ "scale_factor": 1.681792830507429,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 27,
+ "test_mean": {
+  "auc": 0.9132439409400582,
+  "ap": 0.6413382625591001,
+  "dice": 0.5572784196797651,
+  "cldice": 0.5583047143033392,
+  "fpr_bg": 0.010167523747146114,
+  "cl_prec": 0.6129871578222668,
+  "cl_rec": 0.6758278307320772,
+  "cl_f1": 0.5892194900692604
+ }
+}

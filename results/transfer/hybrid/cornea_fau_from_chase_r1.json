@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "cornea_fau",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.699,
+ "scale_factor": 2.2880111774020047,
+ "scale": "label-free (k from the source)",
+ "n_test": 10,
+ "test_mean": {
+  "auc": 0.7698348735183509,
+  "ap": 0.2996599186124652,
+  "dice": 0.296901050206254,
+  "cldice": 0.27325426467064895,
+  "fpr_bg": 0.1355557205719185,
+  "cl_prec": 0.24483930548438315,
+  "cl_rec": 0.771997948557917,
+  "cl_f1": 0.3593367954196326
+ }
+}

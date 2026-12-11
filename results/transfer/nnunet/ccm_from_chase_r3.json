@@ -1,0 +1,22 @@
+{
+ "code_version": "1fe3030d7df9",
+ "source": "chase",
+ "dataset": "ccm",
+ "round": 3,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.562,
+ "scale_factor": 4.0,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 82,
+ "test_mean": {
+  "auc": 0.9502798077239725,
+  "ap": 0.7674810587761443,
+  "dice": 0.6265065419552504,
+  "cldice": 0.766587569207482,
+  "fpr_bg": 0.010786692715152719,
+  "cl_prec": 0.7486172142895722,
+  "cl_rec": 0.9248699223218677,
+  "cl_f1": 0.8213328100379989
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "code_version": "abfac17605b4",
+ "source": "chase",
+ "dataset": "arcade",
+ "round": 4,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.032,
+ "scale_factor": 1.4142135623730951,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.9295671824563442,
+  "ap": 0.2724401434074977,
+  "dice": 0.32693553141328957,
+  "cldice": 0.2623798549332371,
+  "fpr_bg": 0.10883011207237772,
+  "cl_prec": 0.13721661213560407,
+  "cl_rec": 0.873244281906417,
+  "cl_f1": 0.2336085623558592
+ }
+}

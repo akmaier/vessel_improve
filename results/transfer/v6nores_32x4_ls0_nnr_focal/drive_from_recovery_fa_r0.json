@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "recovery_fa",
+ "dataset": "drive",
+ "round": 0,
+ "tag": "v6nores_32x4_ls0_nnr_focal",
+ "threshold": 0.664,
+ "scale_factor": 0.8190063002082487,
+ "scale": "label-free (k from the source)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.957782573636035,
+  "ap": 0.8129382578524345,
+  "dice": 0.689497816351235,
+  "cldice": 0.7104206406834606,
+  "fpr_bg": 0.04957305886652969,
+  "cl_prec": 0.6922308101295268,
+  "cl_rec": 0.9240509466252429,
+  "cl_f1": 0.7900535862559919
+ }
+}

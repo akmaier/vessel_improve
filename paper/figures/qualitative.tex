@@ -1,0 +1,39 @@
+% Figure 3: qualitative one-to-one transfer. Rows: data/q_rows.tex (written by scripts/qual_rows.py from the
+% q_<source>_<target>.json of scripts/qual_tiles.py). Tiles: public data only, from figures/data (not in git).
+% Binary predictions at the source model's validation threshold; per-image Dice under each prediction.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,shadows}
+\definecolor{faublau}{HTML}{04316A}\definecolor{faudunkel}{HTML}{041E42}
+\definecolor{faublau25}{HTML}{C0CBDA}\definecolor{faublau12}{HTML}{D3DCF2}\definecolor{tfmetal25}{HTML}{E2E7EB}
+\tikzset{
+  sh/.style={drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, opacity=0.22, fill=faudunkel}},
+  panel/.style={sh, rounded corners=5pt, fill=#1, draw=faublau25, line width=0.5pt},
+  img/.style={inner sep=0pt, draw=faublau25, line width=0.6pt},
+  lbl/.style={font=\footnotesize, text=black},
+  ttl/.style={font=\small\bfseries, text=black},
+}
+\pgfdeclarelayer{panels}\pgfsetlayers{panels,main}
+\newcommand{\T}{2.35cm}   % tile width
+\newcommand{\DX}{2.6}     % column pitch
+\newcommand{\DY}{3.45}    % row pitch
+% \qrow{row index}{source}{target}{row title}{Dice Fu orig}{Revised}{Identity-free}{U-Net}
+\newcommand{\qrow}[8]{%
+  \begin{pgfonlayer}{panels}
+    \draw[panel=\ifodd#1 tfmetal25\else faublau12\fi] (0.1,{-0.15-\DY*(#1-1)}) rectangle ({0.9+6*\DX},{-0.15-\DY*#1+0.12});
+  \end{pgfonlayer}
+  \node[ttl, anchor=west] at (0.3,{-0.45-\DY*(#1-1)}) {#4};
+  \foreach \c/\f/\d [count=\k] in {input/input/{}, label/label/{}, hybrid/hybrid/#5, rev/hybrid_v5/#6,
+                                    idf/v6nores_32x4_ls0_nnr_focal/#7, unet/unet/#8} {
+    \node[img] (t\k) at ({0.5+\DX*(\k-0.5)},{-1.95-\DY*(#1-1)})
+      {\includegraphics[width=\T,height=\T,keepaspectratio]{data/q_#2_#3_\f.png}};
+    \node[lbl, below=0.4mm of t\k] {\d};
+  }
+}
+\begin{document}
+\begin{tikzpicture}
+\foreach \n [count=\k] in {input $x$, label, Fu's original, Revised, Identity-free, U-Net}
+  \node[ttl] at ({0.5+\DX*(\k-0.5)},0.15) {\n};
+\input{data/q_rows}
+\end{tikzpicture}
+\end{document}

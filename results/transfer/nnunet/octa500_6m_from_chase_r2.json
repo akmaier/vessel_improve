@@ -1,0 +1,22 @@
+{
+ "code_version": "a9df0cee54f6",
+ "source": "chase",
+ "dataset": "octa500_6m",
+ "round": 2,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.152,
+ "scale_factor": 4.756828460010884,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 100,
+ "test_mean": {
+  "auc": 0.9701932939071485,
+  "ap": 0.8305421311684487,
+  "dice": 0.6361983901883762,
+  "cldice": 0.606603676522048,
+  "fpr_bg": 0.07888468466407078,
+  "cl_prec": 0.4949073289017666,
+  "cl_rec": 0.9877577731821507,
+  "cl_f1": 0.6577328643108578
+ }
+}

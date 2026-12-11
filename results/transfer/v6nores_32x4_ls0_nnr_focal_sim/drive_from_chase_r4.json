@@ -1,0 +1,21 @@
+{
+ "code_version": "bee6bc8381d0",
+ "source": "chase",
+ "dataset": "drive",
+ "round": 4,
+ "tag": "v6nores_32x4_ls0_nnr_focal_sim",
+ "threshold": 0.622,
+ "scale_factor": 1.1440055887010023,
+ "scale": "label-free (k from the source)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9686176070614424,
+  "ap": 0.8608569046822205,
+  "dice": 0.7644960086914943,
+  "cldice": 0.7848696617557164,
+  "fpr_bg": 0.005072724410862588,
+  "cl_prec": 0.9514004733429509,
+  "cl_rec": 0.8122899147157309,
+  "cl_f1": 0.8759744103841508
+ }
+}

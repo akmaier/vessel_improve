@@ -1,0 +1,21 @@
+{
+ "code_version": "bee6bc8381d0",
+ "source": "chase",
+ "dataset": "stare",
+ "round": 3,
+ "tag": "v6nores_32x4_ls0_nnr_focal_sim",
+ "threshold": 0.689,
+ "scale_factor": 0.8788480468351598,
+ "scale": "label-free (k from the source)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9237247509253401,
+  "ap": 0.5310337520394975,
+  "dice": 0.6171106473984658,
+  "cldice": 0.7275329503013908,
+  "fpr_bg": 0.04457018610902801,
+  "cl_prec": 0.7041712976922232,
+  "cl_rec": 0.838098377350093,
+  "cl_f1": 0.7645243423241239
+ }
+}

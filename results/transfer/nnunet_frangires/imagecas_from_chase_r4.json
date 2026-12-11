@@ -1,0 +1,22 @@
+{
+ "code_version": "abfac17605b4",
+ "source": "chase",
+ "dataset": "imagecas",
+ "round": 4,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.032,
+ "scale_factor": 1.0,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 3084,
+ "test_mean": {
+  "auc": 0.8948788506926588,
+  "ap": 0.4195170813116162,
+  "dice": 0.35768321397979264,
+  "cldice": 0.3478211956053655,
+  "fpr_bg": 0.08068737212489865,
+  "cl_prec": 0.18998048857458988,
+  "cl_rec": 0.7927307849984688,
+  "cl_f1": 0.29970394997625144
+ }
+}

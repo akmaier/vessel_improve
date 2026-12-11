@@ -1,0 +1,22 @@
+{
+ "code_version": "5911f4569eb3",
+ "source": "recovery_fa",
+ "dataset": "prime_fp",
+ "round": 2,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.43,
+ "scale_factor": 0.3535533905932738,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 3,
+ "test_mean": {
+  "auc": 0.9150725511489369,
+  "ap": 0.45118203417651603,
+  "dice": 0.5328226612220717,
+  "cldice": 0.6776623613031184,
+  "fpr_bg": 0.016190001453166705,
+  "cl_prec": 0.8230574843473745,
+  "cl_rec": 0.5614272641957866,
+  "cl_f1": 0.6658232686228606
+ }
+}

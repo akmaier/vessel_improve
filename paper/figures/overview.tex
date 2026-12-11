@@ -1,0 +1,65 @@
+% Figure 1: Fu's full method and the three evaluation protocols. Paper font, black text, FAU colours.
+% Prediction: Fu's full method (Fu's original configuration, step1b/hybrid, HRF round 0) thresholded at its
+% validation threshold 0.691 (results/step1b/hybrid/hrf_r0.json). Image tiles: public data only (HRF, RECOVERY-FA19, OCTA-500, CCM-Seg), from figures/data (not in git).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,shadows,arrows.meta,calc,fit}
+\definecolor{faublau}{HTML}{04316A}\definecolor{faudunkel}{HTML}{041E42}
+\definecolor{faublau62}{HTML}{617DA1}\definecolor{faublau25}{HTML}{C0CBDA}\definecolor{faublau12}{HTML}{D3DCF2}
+\definecolor{tfmetal25}{HTML}{E2E7EB}\definecolor{tfmetal}{HTML}{8C9FB1}
+\tikzset{
+  sh/.style={drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, opacity=0.22, fill=faudunkel}},
+  blk/.style={sh, rounded corners=3pt, fill=#1, draw=faublau, line width=0.6pt, text=black, align=center,
+              minimum height=1.25cm, minimum width=2.2cm},
+  panel/.style={sh, rounded corners=5pt, fill=#1, draw=faublau25, line width=0.5pt},
+  img/.style={inner sep=0pt, draw=faublau25, line width=0.6pt},
+  fl/.style={-{Latex[length=2.6mm]}, line width=1.2pt, draw=faublau62},
+  ttl/.style={font=\bfseries\normalsize, text=black},
+  lbl/.style={font=\small, text=black},
+}
+\pgfdeclarelayer{panels}\pgfsetlayers{panels,main}
+\newcommand{\tile}[2]{\includegraphics[width=#2]{data/#1.png}}
+\def\nonestr{none}
+\begin{document}
+\begin{tikzpicture}
+\def\W{16.4}
+\begin{pgfonlayer}{panels}
+  \draw[panel=faublau12] (0,0) rectangle (\W,-3.6);
+  \draw[panel=tfmetal25] (0,-4.0) rectangle (\W,-8.0);
+\end{pgfonlayer}
+
+% ---------- (a) Fu's full method ----------
+\node[ttl, anchor=west] at (0.25,-0.38) {(a) Fu's full method};
+\node[img] (x) at (1.55,-2.0) {\tile{hrf_input}{1.9cm}};
+\node[lbl, below=1mm of x] {$x$};
+\node[blk=faublau25] (N) at (4.1,-2.0) {preprocessing\\net $N_\theta$};
+\node[img] (u) at (6.65,-2.0) {\tile{hrf_pre}{1.9cm}};
+\node[lbl, below=1mm of u] {$u$};
+\node[blk=white, minimum width=3.0cm] (F) at (9.5,-2.0) {Frangi-Net\\[-1pt]{\footnotesize Hessian, $\sigma\in[0.5,4]$ px}};
+\node[img] (v) at (12.7,-2.0) {\tile{hrf_fu_bin}{1.9cm}};
+\node[lbl, below=1mm of v] {prediction};
+\node[img] (y) at (14.95,-2.0) {\tile{hrf_label}{1.9cm}};
+\node[lbl, below=1mm of y] {label};
+\draw[fl] (x) -- (N); \draw[fl] (N) -- (u); \draw[fl] (u) -- (F); \draw[fl] (F) -- (v);
+\node[lbl, above=1mm of F] {known operator};
+
+% ---------- (b) protocols ----------
+\begin{scope}[yshift=-4.0cm]
+\node[ttl, anchor=west] at (0.25,-0.38) {(b) evaluation protocols};
+% modality strip: all 8 modality groups (IR-SLO image adapted from Burke et al. 2024, TVST 13(11):7, Fig. 3, CC BY 4.0; not from our restricted RAVIR data)
+\foreach \m/\n [count=\i] in {hrf_input/fundus, prime_fp_input/UWF fundus, recovery_fa_input/UWF FA, irslo_input/IR-SLO,
+                               octa500_6m_input/OCTA, ccm_input/confocal, arcade_input/X-ray, imagecas_input/X-ray (sim.)} {
+  \ifx\m\nonestr
+    \node[draw=faublau25, fill=white, minimum size=1.0cm, inner sep=0pt, font=\tiny, align=center] (m\i)
+      at ({-0.95+2.05*\i},-1.55) {restricted};
+  \else
+    \node[img] (m\i) at ({-0.95+2.05*\i},-1.55) {\tile{\m}{1.0cm}};
+  \fi
+  \node[lbl, below=0.5mm of m\i, font=\footnotesize] {\n};
+}
+% three protocol boxes
+\node[blk=white, minimum width=1.85cm, minimum height=1.0cm, font=\small] (p1) at (6.95,-3.15) {in-domain};
+\node[blk=white, minimum width=1.85cm, minimum height=1.0cm, font=\small] (p2) at (9.45,-3.15) {held out};
+\end{scope}
+\end{tikzpicture}
+\end{document}

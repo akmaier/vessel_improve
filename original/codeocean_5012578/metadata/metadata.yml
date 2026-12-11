@@ -1,0 +1,13 @@
+metadata_version: 1
+name: Frangi-Net on High-Resolution Fundus (HRF) image database
+description: |-
+  This capsule holds the code for Frangi-Net experiment on High-Resolution Fundus (HRF) Image Database.
+  We reformulate the conventional multi-scale 2-D Frangi vesselness measure into a pre-weighted neural network ("Frangi-Net").  Without training, Frangi-Net is equivalent to the original Frangi filter. With further training, the segmentation performance of the network is increased.
+tags:
+- known-operator-learning
+- deep-learning
+authors:
+- name: Weilin Fu
+  affiliations:
+  - name: Friedrich-Alexander-Universität Erlangen-Nürnberg
+corresponding_contributor: {}

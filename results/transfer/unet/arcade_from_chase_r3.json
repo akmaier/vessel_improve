@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "arcade",
+ "round": 3,
+ "tag": "unet",
+ "threshold": 0.486,
+ "scale_factor": 1.4142135623730951,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.9341927808323601,
+  "ap": 0.26278146235086314,
+  "dice": 0.3746336979559957,
+  "cldice": 0.3009369694493734,
+  "fpr_bg": 0.04816258030659095,
+  "cl_prec": 0.16710048052198842,
+  "cl_rec": 0.7694954530145319,
+  "cl_f1": 0.26911484347053677
+ }
+}

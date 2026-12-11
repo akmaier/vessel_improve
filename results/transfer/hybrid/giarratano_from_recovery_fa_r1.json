@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "recovery_fa",
+ "dataset": "giarratano",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.602,
+ "scale_factor": 1.6380126004164974,
+ "scale": "label-free (k from the source)",
+ "n_test": 11,
+ "test_mean": {
+  "auc": 0.9402418991599787,
+  "ap": 0.9267408932151217,
+  "dice": 0.8149830405683972,
+  "cldice": 0.8561572485510985,
+  "fpr_bg": 0.1887328458372672,
+  "cl_prec": 0.9379164017580373,
+  "cl_rec": 0.99114654089463,
+  "cl_f1": 0.9613613258495805
+ }
+}

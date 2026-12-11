@@ -1,0 +1,22 @@
+{
+ "code_version": "ec577fb06b08",
+ "source": "chase",
+ "dataset": "arcade",
+ "round": 0,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.266,
+ "scale_factor": 1.4142135623730951,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.9407621513003873,
+  "ap": 0.30030697214270263,
+  "dice": 0.37719907670618524,
+  "cldice": 0.30925158855544455,
+  "fpr_bg": 0.07238909750557605,
+  "cl_prec": 0.16795371641323792,
+  "cl_rec": 0.8600353530813162,
+  "cl_f1": 0.2766668305019557
+ }
+}

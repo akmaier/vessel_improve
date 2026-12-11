@@ -1,0 +1,81 @@
+% Figure: where the identity prior lives. (a) architecture (residual connection), (b) loss (similarity term),
+% (c) gradient-flow path (residual, training from the identity) and proximal path (similarity loss, lambda = 1/t):
+%     same start x, same first direction, same target argmin l. Exact for a quadratic task loss.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+% same font as the paper (Computer Modern), black text
+\usetikzlibrary{positioning,shadows,arrows.meta,calc,fit}
+\definecolor{faublau}{HTML}{04316A}\definecolor{faudunkel}{HTML}{041E42}
+\definecolor{faublau62}{HTML}{617DA1}\definecolor{faublau25}{HTML}{C0CBDA}\definecolor{faublau12}{HTML}{D3DCF2}
+\definecolor{tfmetal25}{HTML}{E2E7EB}\definecolor{tfdunkel}{HTML}{2F586E}
+\definecolor{rwrot}{HTML}{C50F3C}
+\tikzset{
+  sh/.style={drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, opacity=0.22, fill=faudunkel}},
+  blk/.style={sh, rounded corners=3pt, fill=#1, draw=faublau, line width=0.6pt, text=black, font=\large, align=center, minimum height=1.0cm, minimum width=1.5cm},
+  panel/.style={sh, rounded corners=5pt, fill=#1, draw=faublau25, line width=0.5pt},
+  io/.style={circle, draw=faublau, line width=0.9pt, fill=white, minimum size=7.5mm, inner sep=0pt, font=\large},
+  fl/.style={-{Latex[length=2.6mm]}, line width=1.2pt, draw=faublau62},
+  ttl/.style={font=\bfseries\normalsize, text=black},
+}
+\pgfdeclarelayer{panels}\pgfsetlayers{panels,main}
+\begin{document}
+\begin{tikzpicture}
+
+% fixed grid: left column width 8.6, panel height 3.4, gap 0.4; right panel spans both rows
+\def\W{8.6}\def\H{3.8}\def\G{0.4}
+\begin{pgfonlayer}{panels}
+  \draw[panel=faublau12] (0,0) rectangle (\W,-\H);
+  \draw[panel=tfmetal25] (0,{-\H-\G}) rectangle (\W,{-2*\H-\G});
+  \draw[panel=white] ({\W+\G},0) rectangle ({\W+\G+7.4},{-2*\H-\G});
+\end{pgfonlayer}
+
+% ---------- (a) identity in the architecture ----------
+\node[ttl, anchor=west] at (0.25,-0.38) {(a) identity in the architecture};
+\node[io] (xa) at (1.5,-1.95) {$x$};
+\node[blk=faublau25] (fa) at (3.1,-1.95) {$N_\theta$};
+\node[circle, draw=faublau, fill=white, line width=0.9pt, inner sep=0pt, minimum size=5.5mm, font=\large] (plus) at (4.5,-1.95) {$+$};
+\node[io] (ua) at (5.5,-1.95) {$u$};
+\node[blk=white, minimum width=1.2cm] (sa) at (6.9,-1.95) {$S$};
+\draw[fl] (xa) -- (fa); \draw[fl] (fa) -- (plus); \draw[fl] (plus) -- (ua); \draw[fl] (ua) -- (sa);
+\draw[fl, draw=faublau] (xa.north) |- (3.1,-1.06) -| (plus.north);
+\node[font=\normalsize, text=black, fill=faublau12, inner sep=1pt] at (3.1,-1.06) {identity};
+\node[font=\normalsize, anchor=north] at (\W/2,-2.7) {$\mathcal{L}_{\mathrm{res}}(\theta)=\underbrace{\ell\big(x+N_\theta(x)\big)}_{\text{task}}$};
+
+% ---------- (b) identity in the loss ----------
+\begin{scope}[yshift={-(\H+\G)*1cm}]
+\node[ttl, anchor=west] at (0.25,-0.38) {(b) identity in the loss};
+\node[io] (xb) at (1.5,-1.95) {$x$};
+\node[blk=faublau25] (gb) at (3.1,-1.95) {$N_\theta$};
+\node[io] (ub) at (5.5,-1.95) {$u$};
+\node[blk=white, minimum width=1.2cm] (sb) at (6.9,-1.95) {$S$};
+\draw[fl] (xb) -- (gb); \draw[fl] (gb) -- (ub); \draw[fl] (ub) -- (sb);
+\draw[dashed, line width=1.0pt, draw=rwrot] (xb.north) |- (3.1,-1.06) -| (ub.north);
+\node[font=\normalsize, text=black, fill=tfmetal25, inner sep=1pt] at (4.3,-1.06) {$\tfrac{\lambda}{2}\lVert u-x\rVert^2$};
+\node[font=\normalsize, anchor=north] at (\W/2,-2.7) {$\mathcal{L}_{\mathrm{sim}}(\theta)=\underbrace{\ell\big(N_\theta(x)\big)}_{\text{task}}+\underbrace{\tfrac{\lambda}{2}\lVert N_\theta(x)-x\rVert^2}_{\text{identity}}$};
+\end{scope}
+
+% ---------- (c) two paths to the same target ----------
+\node[ttl, anchor=west] at ({\W+\G+0.25},-0.38) {(c) two paths to the same target};
+% quadratic task loss l(u) = X^2/a^2 + Y^2/b^2 (a = 1.35, b = 0.75), Hessian H = diag(1.097, 3.556), min at 0.
+% L_res: training from the identity follows the gradient flow exp(-tH) x; L_sim: minimisers (I + H/lambda)^(-1) x.
+\begin{scope}[shift={(9.775,-6.09)}, scale=2.1]
+  \begin{scope}
+    \clip (-0.25,-0.45) rectangle (3.05,1.9);
+    \foreach \r in {0.35,0.8,1.3,1.8,2.35,2.9,3.45}
+      \draw[faublau25!65!faublau, line width=0.55pt] (0,0) ellipse ({1.35*\r} and {0.75*\r});
+    \foreach \c in {0.04,0.15,0.35}  % L_sim contours for lambda = 1/0.3, centre (2.069, 0.750), Hessian diag(4.43, 6.89)
+      \draw[rwrot!70, line width=0.7pt, densely dashed] (2.069,0.750) ellipse ({sqrt(2*\c/4.43)} and {sqrt(2*\c/6.89)});
+    \draw[faublau, line width=1.6pt, -{Latex[length=3mm]}] plot[domain=0:4.2, samples=200, variable=\t]
+      ({2.75*exp(-1.097*\t)}, {1.55*exp(-3.556*\t)});
+    \draw[rwrot, line width=1.6pt, -{Latex[length=3mm]}] plot[domain=0:40, samples=400, variable=\t]
+      ({2.75/(1+1.097*\t)}, {1.55/(1+3.556*\t)});
+    \draw[faudunkel, line width=0.7pt, dotted] (2.75,1.55) -- ++({-0.16*3.018},{-0.16*5.511});
+  \end{scope}
+  \fill[faudunkel] (2.75,1.55) circle (0.035) node[above left=0pt and 2pt, font=\large, fill=white, inner sep=1pt] {$x$};
+  \fill[faudunkel] (0,0) circle (0.035) node[above=3pt, font=\normalsize, fill=white, inner sep=1pt] {$\arg\min\ell$};
+  \node[font=\large, text=black, anchor=north west, fill=white, inner sep=1pt] at (1.25,0.10) {$\mathcal{L}_{\mathrm{res}}$};
+  \node[font=\large, text=black, anchor=south east, fill=white, inner sep=1pt] at (1.75,0.62) {$\mathcal{L}_{\mathrm{sim}}$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

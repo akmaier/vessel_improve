@@ -1,0 +1,21 @@
+# Large papers kept locally only (see README.md, "Papers")
+paper/Fu2026_Dissertation_KnownOperatorLearning_RetinalVessels.pdf
+
+# Datasets never go into git (they live on the LME cluster, /cluster/shared_dataset/vessels/)
+data/
+results/frangi_transfer/table_*.npz
+__pycache__/
+# patient data (pseudonyms + diagnosis group): split and per-image results stay on the cluster
+splits/cornea_fau.json
+results/**/cornea_fau*_test.csv
+results/stats/cornea_fau.json
+paper/figures/data/
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.pdf
+!paper/Fu2020_BVM_Modularization_CrossModality.pdf
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.out
+paper/**/*.bbl
+paper/**/*.blg

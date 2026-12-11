@@ -1,0 +1,21 @@
+{
+ "code_version": "8a61eb80f1ab",
+ "source": "recovery_fa",
+ "dataset": "rose2",
+ "round": 4,
+ "tag": "v6nores_32x4_ls0_nnr_focal",
+ "threshold": 0.708,
+ "scale_factor": 1.3773989238306479,
+ "scale": "label-free (k from the source)",
+ "n_test": 22,
+ "test_mean": {
+  "auc": 0.7264125567109267,
+  "ap": 0.16818818116710882,
+  "dice": 0.2373903024180178,
+  "cldice": 0.25210326475494643,
+  "fpr_bg": 0.08395065598377191,
+  "cl_prec": 0.5307227465248274,
+  "cl_rec": 0.8161849685359058,
+  "cl_f1": 0.6300785601707058
+ }
+}

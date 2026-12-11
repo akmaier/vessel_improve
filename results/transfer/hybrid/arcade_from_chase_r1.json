@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "arcade",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.699,
+ "scale_factor": 0.6802297928430544,
+ "scale": "label-free (k from the source)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.8837218694644136,
+  "ap": 0.18438367603095818,
+  "dice": 0.2659889541841201,
+  "cldice": 0.2807607805304579,
+  "fpr_bg": 0.0681610025653802,
+  "cl_prec": 0.16423510997280996,
+  "cl_rec": 0.6342118892916419,
+  "cl_f1": 0.2556873460762054
+ }
+}

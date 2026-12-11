@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "rossa",
+ "round": 1,
+ "tag": "unet",
+ "threshold": 0.668,
+ "scale_factor": 4.0,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 100,
+ "test_mean": {
+  "auc": 0.9699510691954673,
+  "ap": 0.8528465648325886,
+  "dice": 0.7618179927663388,
+  "cldice": 0.8019265320233582,
+  "fpr_bg": 0.020199310818230697,
+  "cl_prec": 0.7624594846401617,
+  "cl_rec": 0.9749097227246603,
+  "cl_f1": 0.8535439161988246
+ }
+}

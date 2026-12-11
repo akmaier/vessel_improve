@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "drive",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.699,
+ "scale_factor": 1.1440055887010023,
+ "scale": "label-free (k from the source)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9227845656090721,
+  "ap": 0.7405613315758949,
+  "dice": 0.6565709120764035,
+  "cldice": 0.6377387220398868,
+  "fpr_bg": 0.011544010548532902,
+  "cl_prec": 0.8707884011429584,
+  "cl_rec": 0.5679265589964315,
+  "cl_f1": 0.6853876938184091
+ }
+}

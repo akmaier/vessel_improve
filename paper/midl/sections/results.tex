@@ -1,0 +1,50 @@
+\section{Results}
+\label{sec:results}
+
+\paragraph{In-domain and one-to-one transfer.}
+Revised Fu (residual) and Revised Fu (similarity) yield similar in-domain Dice (Table~\ref{tab:indomain}): $0.821\pm0.008$ and $0.820\pm0.009$ on CHASE\_DB1, and $0.831\pm0.018$ and $0.829\pm0.017$ on RECOVERY-FA19, respectively. U-Net and nnU-Net remain ahead in-domain on both sources. Tables~\ref{tab:transfer_chase} and~\ref{tab:transfer_recovery} report one-to-one transfer to each of the 17 targets and, in the last row, the mean across targets.
+
+\begin{table}[t]
+\centering
+\caption{In-domain Dice for six methods on CHASE\_DB1 and RECOVERY-FA19: mean $\pm$ SD over five rounds.}
+\label{tab:indomain}
+\small
+\resizebox{\linewidth}{!}{\input{tables/indomain}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{CHASE\_DB1 transfer to 17 targets: mean $\pm$ SD over five rounds (Dice; clF1 for in-house cornea). Last row: mean over 17 targets (mean $\pm$ SD over rounds).}
+\label{tab:transfer_chase}
+\small
+\resizebox{\linewidth}{!}{\input{tables/transfer_chase}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{RECOVERY-FA19 transfer to 17 targets: mean $\pm$ SD over five rounds (Dice; clF1 for in-house cornea). Last row: mean over 17 targets (mean $\pm$ SD over rounds).}
+\label{tab:transfer_recovery}
+\small
+\resizebox{\linewidth}{!}{\input{tables/transfer_recovery}}
+\end{table}
+
+\paragraph{Identity ablations.}
+Under the same training recipe, the variant without identity yields in-domain Dice of $0.820\pm0.009$ on CHASE\_DB1 and $0.831\pm0.016$ on RECOVERY-FA19, close to both identity forms (Table~\ref{tab:ablation}). In the order without identity, residual connection, and similarity loss, mean transfer scores over 17 targets are $0.590\pm0.012$, $0.593\pm0.012$, and $0.598\pm0.013$ from CHASE\_DB1, and $0.474\pm0.043$, $0.481\pm0.027$, and $0.488\pm0.027$ from RECOVERY-FA19. Both identity forms improve mean transfer and remain close, corroborating the mathematical interpretation; in-domain Dice is unchanged.
+
+\begin{table}[t]
+\centering
+\caption{Identity ablation under the same training recipe: without identity, residual connection, and similarity loss. Mean $\pm$ SD over five rounds for in-domain Dice and the mean primary score across 17 transfer targets per source.}
+\label{tab:ablation}
+\small
+\resizebox{\linewidth}{!}{\input{tables/ablation}}
+\end{table}
+
+\paragraph{What Dice does not show.}
+Ground-truth defects hamper quantitative evaluation: correct detections of visible, unlabelled anatomy count as false positives. RECOVERY-FA19-trained models recover capillaries deliberately excluded by OCTA-500's \texttt{GT\_LargeVessel} masks \citep{li2024octa500} and thin nerve branches frequently omitted by CCM-Seg \citep{qiao2026annotated} (Figures~\ref{fig:qualitative} and~\ref{fig:app_recovery}). Giarratano's blocky $91\times91$ masks misrepresent visible vessels. CHASE\_DB1's first-observer labels largely omit the finest vessels \citep{fraz2012ensemble}; models trained on them miss fine vessels labelled in RECOVERY-FA19 but can better match restricted target masks. Revised Fu (similarity) obtains $0.737\pm0.028$ Dice on OCTA-500 (6\,mm) from CHASE\_DB1 versus $0.464\pm0.063$ from RECOVERY-FA19, although the latter recovers more visible fine structures. Dice against released masks cannot resolve their defects or fully capture anatomical transfer. Some transfers also generate plausible-looking vessel structures in the preprocessing net's output that need not be anatomically correct (Figures~\ref{fig:app_chase} and~\ref{fig:app_recovery}). Distinguishing missing annotations from plausible but incorrect structures requires better ground truth. X-ray angiography (ARCADE, ImageCAS) exceeds these models' transfer capacity (Appendix~\ref{app:qualitative_transfer}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/labels}
+\caption{Native-resolution centre crops (round~0, first test image): (a)--(c) RECOVERY-FA19 to OCTA-500 (6\,mm), Giarratano, and PRIME-FP20; (d) CHASE\_DB1 to RECOVERY-FA19. Columns: input $x$, label; preprocessed image $u$ then thresholded detection for Revised Fu (residual), Revised Fu (similarity), and Fu's nnU-Net; U-Net and nnU-Net detections, all at source-validation thresholds. Ground-truth defects hamper quantitative evaluation: Giarratano's inaccurate $91\times91$ masks and fine structures visible in the input but missing from labels.}
+\label{fig:qualitative}
+\end{figure}

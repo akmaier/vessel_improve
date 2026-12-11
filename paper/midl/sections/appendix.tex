@@ -1,0 +1,35 @@
+\clearpage
+\appendix
+\section{Qualitative transfer to all public targets}
+\label{app:qualitative_transfer}
+
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\ifdefined\theHfigure
+  \renewcommand{\theHfigure}{appendix.\arabic{figure}}
+\fi
+
+Figures~\ref{fig:app_chase} and~\ref{fig:app_recovery} show all public targets; columns are input, label; preprocessed image $u$ then detection for Fu's original configuration, Revised Fu (residual), Revised Fu (similarity), and Fu's nnU-Net; U-Net and nnU-Net detections last.
+Figure~\ref{fig:app_variants} compares preprocessed images $u$ followed by detections for the without-identity, residual, and similarity ablation variants across 8 source--target pairs.
+These models cannot handle the shift to X-ray angiography (ARCADE, ImageCAS), producing border/background false positives; references cover only SYNTAX segments or a projected CT tree.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/labels_chase}
+\caption{CHASE\_DB1 transfer to all public targets; preprocessed images $u$ precede detections.}
+\label{fig:app_chase}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/labels_recovery_fa}
+\caption{RECOVERY-FA19 transfer to all public targets; column order matches Figure~\ref{fig:app_chase}.}
+\label{fig:app_recovery}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/labels_variants}
+\caption{Identity ablation: without identity, residual, and similarity; $u$ then detection across 8 source--target pairs.}
+\label{fig:app_variants}
+\end{figure}

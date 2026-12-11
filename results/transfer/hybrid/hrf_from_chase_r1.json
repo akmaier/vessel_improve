@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "hrf",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.699,
+ "scale_factor": 0.2860013971752506,
+ "scale": "label-free (k from the source)",
+ "n_test": 9,
+ "test_mean": {
+  "auc": 0.9433464861117145,
+  "ap": 0.7943636575221767,
+  "dice": 0.7179165447460227,
+  "cldice": 0.736837959516885,
+  "fpr_bg": 0.016758134152990708,
+  "cl_prec": 0.6759607304508148,
+  "cl_rec": 0.46796840803050915,
+  "cl_f1": 0.5509157381172716
+ }
+}

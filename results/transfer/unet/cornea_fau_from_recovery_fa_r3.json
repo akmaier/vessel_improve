@@ -1,0 +1,21 @@
+{
+ "code_version": "8a61eb80f1ab",
+ "source": "recovery_fa",
+ "dataset": "cornea_fau",
+ "round": 3,
+ "tag": "unet",
+ "threshold": 0.621,
+ "scale_factor": 2.8284271247461903,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 9,
+ "test_mean": {
+  "auc": 0.7218627899238892,
+  "ap": 0.2705908400766176,
+  "dice": 0.24779390890579764,
+  "cldice": 0.2848797018151872,
+  "fpr_bg": 0.002374645986925769,
+  "cl_prec": 0.6840322707609571,
+  "cl_rec": 0.3275028883073483,
+  "cl_f1": 0.43502815735070255
+ }
+}

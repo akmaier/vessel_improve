@@ -1,0 +1,22 @@
+{
+ "code_version": "ec577fb06b08",
+ "source": "chase",
+ "dataset": "stare",
+ "round": 0,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.266,
+ "scale_factor": 1.8271455325482202,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9786199189488005,
+  "ap": 0.8513048912455013,
+  "dice": 0.7690360658696708,
+  "cldice": 0.830342995084291,
+  "fpr_bg": 0.013505299815314061,
+  "cl_prec": 0.8366016077731693,
+  "cl_rec": 0.9273702438634457,
+  "cl_f1": 0.8773597875139552
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "chase",
+ "dataset": "ccm",
+ "round": 2,
+ "tag": "unet",
+ "threshold": 0.361,
+ "scale_factor": 4.0,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 82,
+ "test_mean": {
+  "auc": 0.9011981111560954,
+  "ap": 0.6525687466401131,
+  "dice": 0.5650670395846805,
+  "cldice": 0.5734670076240062,
+  "fpr_bg": 0.05131244001493208,
+  "cl_prec": 0.48631696176327255,
+  "cl_rec": 0.9131041982965127,
+  "cl_f1": 0.6029954169380761
+ }
+}

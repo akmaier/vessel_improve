@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "recovery_fa",
+ "dataset": "dca1",
+ "round": 1,
+ "tag": "hybrid",
+ "threshold": 0.602,
+ "scale_factor": 0.5791249087117579,
+ "scale": "label-free (k from the source)",
+ "n_test": 27,
+ "test_mean": {
+  "auc": 0.8908882432615656,
+  "ap": 0.3629032834533123,
+  "dice": 0.3124385653652928,
+  "cldice": 0.43318134030695865,
+  "fpr_bg": 0.2063642343180414,
+  "cl_prec": 0.3054091707203239,
+  "cl_rec": 0.7728676787878835,
+  "cl_f1": 0.4254245856704703
+ }
+}

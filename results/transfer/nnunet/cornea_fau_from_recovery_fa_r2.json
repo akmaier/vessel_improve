@@ -1,0 +1,22 @@
+{
+ "code_version": "5911f4569eb3",
+ "source": "recovery_fa",
+ "dataset": "cornea_fau",
+ "round": 2,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.43,
+ "scale_factor": 2.8284271247461903,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 9,
+ "test_mean": {
+  "auc": 0.8247444480507288,
+  "ap": 0.4457316033632997,
+  "dice": 0.4237098400717592,
+  "cldice": 0.3745655683366935,
+  "fpr_bg": 0.05566540449673771,
+  "cl_prec": 0.3657965376039071,
+  "cl_rec": 0.7321481615296417,
+  "cl_f1": 0.47744254572420736
+ }
+}

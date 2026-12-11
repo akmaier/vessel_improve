@@ -1,0 +1,21 @@
+{
+ "code_version": "8a61eb80f1ab",
+ "source": "chase",
+ "dataset": "ravir",
+ "round": 4,
+ "tag": "unet",
+ "threshold": 0.259,
+ "scale_factor": 2.378414230005442,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.9554954731319024,
+  "ap": 0.8035773014449163,
+  "dice": 0.7262849707924683,
+  "cldice": 0.6778306312782867,
+  "fpr_bg": 0.03218964327641456,
+  "cl_prec": 0.5485224938168642,
+  "cl_rec": 0.8139400631655237,
+  "cl_f1": 0.6455047497545522
+ }
+}

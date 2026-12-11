@@ -1,0 +1,22 @@
+{
+ "code_version": "25cae0e897e3",
+ "source": "recovery_fa",
+ "dataset": "cornea_fau",
+ "round": 1,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.103,
+ "scale_factor": 2.8284271247461903,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 10,
+ "test_mean": {
+  "auc": 0.7912372845492788,
+  "ap": 0.38727358467704154,
+  "dice": 0.31082047692429454,
+  "cldice": 0.27016188880233727,
+  "fpr_bg": 0.1699756675945339,
+  "cl_prec": 0.22821444345608444,
+  "cl_rec": 0.8199689695405793,
+  "cl_f1": 0.3502442551586725
+ }
+}

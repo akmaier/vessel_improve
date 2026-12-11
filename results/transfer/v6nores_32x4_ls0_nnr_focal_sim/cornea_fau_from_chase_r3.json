@@ -1,0 +1,21 @@
+{
+ "code_version": "bee6bc8381d0",
+ "source": "chase",
+ "dataset": "cornea_fau",
+ "round": 3,
+ "tag": "v6nores_32x4_ls0_nnr_focal_sim",
+ "threshold": 0.689,
+ "scale_factor": 2.2880111774020047,
+ "scale": "label-free (k from the source)",
+ "n_test": 9,
+ "test_mean": {
+  "auc": 0.807623494468978,
+  "ap": 0.4159203848116968,
+  "dice": 0.45284672807848536,
+  "cldice": 0.4361126135238981,
+  "fpr_bg": 0.020510617629901844,
+  "cl_prec": 0.5047507465499868,
+  "cl_rec": 0.6438357114595041,
+  "cl_f1": 0.5550986692286507
+ }
+}

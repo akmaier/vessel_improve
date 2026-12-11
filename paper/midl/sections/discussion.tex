@@ -1,0 +1,14 @@
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+
+Known-operator design supports modular reuse through a preprocessing net and Frangi-Net. The identity's architectural and objective-based formulations instantiate network design as code \citep{maier2022known}; their residual/proximal interpretation relates the corresponding image-space updates.
+
+Revised Fu (residual), Revised Fu (similarity), and Fu's nnU-Net show the intended intermediate representation: the preprocessing net preserves image characteristics while reinforcing vessels. The latter's qualitative results support the compatibility and benefit of combining known-operator design with nnU-Net's augmentation-heavy pipeline.
+
+The identity ablation holds the preprocessing net and training recipe fixed. Residual and similarity forms give close mean transfer scores, both above the variant without identity, while in-domain Dice is unchanged. This closeness empirically corroborates our mathematical interpretation: residual gradient and similarity-regularized proximal steps are explicit and implicit Euler updates of the same gradient flow, agreeing to first order.
+
+Annotation quality nevertheless limits quantitative interpretation. Inspected public crops show RECOVERY-FA19-trained models recovering omitted fine vessels and nerve branches, while CHASE\_DB1-trained omissions can improve agreement with large-vessel masks. OCTA-500 and ARCADE deliberately restrict annotation scope; others omit fine structures or represent anatomy coarsely. Source comparisons and Fu's nnU-Net versus nnU-Net therefore require images and annotation protocols: lower Dice alone does not establish worse anatomical transfer.
+
+The X-ray domain shift (ARCADE, ImageCAS) exceeds what these models handle, as shown by ImageCAS border and background false positives (Appendix~\ref{app:qualitative_transfer}). Some transfers also produce plausible-looking structures whose correctness cannot be inferred from appearance alone (Figures~\ref{fig:app_chase} and~\ref{fig:app_recovery}). These observations reinforce the need to scrutinize published vessel databases.
+
+Our experiments support modular reuse, while showing why neither Dice against incomplete references nor visual plausibility alone establishes anatomical accuracy. More complete, accurate ground truth is needed to distinguish recovered fine anatomy from potentially spurious vessel structures.

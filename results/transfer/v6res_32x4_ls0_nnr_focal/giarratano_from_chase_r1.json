@@ -1,0 +1,21 @@
+{
+ "code_version": "bee6bc8381d0",
+ "source": "chase",
+ "dataset": "giarratano",
+ "round": 1,
+ "tag": "v6res_32x4_ls0_nnr_focal",
+ "threshold": 0.712,
+ "scale_factor": 2.2880111774020047,
+ "scale": "label-free (k from the source)",
+ "n_test": 11,
+ "test_mean": {
+  "auc": 0.8447308844366045,
+  "ap": 0.8193569008643302,
+  "dice": 0.44663560692463605,
+  "cldice": 0.4544678111763712,
+  "fpr_bg": 0.0016798629738551528,
+  "cl_prec": 0.9950559710964497,
+  "cl_rec": 0.5054202115911635,
+  "cl_f1": 0.6641104706292695
+ }
+}

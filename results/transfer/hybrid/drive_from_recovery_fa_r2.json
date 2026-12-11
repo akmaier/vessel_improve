@@ -1,0 +1,21 @@
+{
+ "code_version": "803f37a804fe",
+ "source": "recovery_fa",
+ "dataset": "drive",
+ "round": 2,
+ "tag": "hybrid",
+ "threshold": 0.568,
+ "scale_factor": 0.8190063002082487,
+ "scale": "label-free (k from the source)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.8484690796309251,
+  "ap": 0.3995276761493517,
+  "dice": 0.3030693148735303,
+  "cldice": 0.30753235519306277,
+  "fpr_bg": 0.572116741392886,
+  "cl_prec": 0.24248130976885732,
+  "cl_rec": 0.8168320562243041,
+  "cl_f1": 0.3706722510764756
+ }
+}

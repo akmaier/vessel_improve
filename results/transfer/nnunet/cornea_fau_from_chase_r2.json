@@ -1,0 +1,22 @@
+{
+ "code_version": "a9df0cee54f6",
+ "source": "chase",
+ "dataset": "cornea_fau",
+ "round": 2,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.152,
+ "scale_factor": 4.756828460010884,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 9,
+ "test_mean": {
+  "auc": 0.8463160788554797,
+  "ap": 0.4853453605888913,
+  "dice": 0.47849975929434385,
+  "cldice": 0.4481843371563202,
+  "fpr_bg": 0.046505220694285566,
+  "cl_prec": 0.45816668236782804,
+  "cl_rec": 0.731770758629276,
+  "cl_f1": 0.5440049057984954
+ }
+}

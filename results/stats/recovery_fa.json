@@ -1,0 +1,30 @@
+{
+ "dataset": "recovery_fa",
+ "modality": "uwf_fa",
+ "bright_by_physics": true,
+ "contrast_median": 0.1176559180021286,
+ "contrast_positive_fraction": 1.0,
+ "polarity_check": "agrees",
+ "width_train_px": {
+  "median": 3.0,
+  "q25": 1.8284271247461903,
+  "q75": 5.324555320336759,
+  "mean": 4.035639174575602,
+  "area_over_length": 5.180229610004843
+ },
+ "ridge_sigma_median": 2.8284271247461903,
+ "ridge_sigma_per_image": {
+  "01": 2.8284271247461903,
+  "03": 2.8284271247461903,
+  "06": 2.378414230005442,
+  "07": 2.378414230005442,
+  "02": 3.363585661014858,
+  "08": 2.8284271247461903,
+  "04": 2.8284271247461903,
+  "05": 2.8284271247461903
+ },
+ "vessel_fraction_median": 0.1563124625184811,
+ "image_shapes": [
+  "3072x3900"
+ ]
+}

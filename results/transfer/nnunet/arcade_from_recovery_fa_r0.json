@@ -1,0 +1,22 @@
+{
+ "code_version": "8a61eb80f1ab",
+ "source": "recovery_fa",
+ "dataset": "arcade",
+ "round": 0,
+ "tag": "nnunet",
+ "nnunet_dataset": "Dataset814_indomain_recovery_fa",
+ "threshold": 0.126,
+ "scale_factor": 0.8408964152537146,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 300,
+ "test_mean": {
+  "auc": 0.933581431244362,
+  "ap": 0.3002559149957043,
+  "dice": 0.304087874915537,
+  "cldice": 0.2523397834122139,
+  "fpr_bg": 0.12457147754407326,
+  "cl_prec": 0.13065242982762476,
+  "cl_rec": 0.8683389495804246,
+  "cl_f1": 0.22332103827838484
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "code_version": "7437325bece0",
+ "source": "chase",
+ "dataset": "stare",
+ "round": 3,
+ "tag": "nnunet_frangires",
+ "nnunet_dataset": "Dataset803_indomain_chase",
+ "threshold": 0.266,
+ "scale_factor": 1.8271455325482202,
+ "scale": "label-free (ridge scale of source / target)",
+ "n_test": 4,
+ "test_mean": {
+  "auc": 0.950801639385185,
+  "ap": 0.743636347445426,
+  "dice": 0.7033210365823667,
+  "cldice": 0.7865455186026389,
+  "fpr_bg": 0.028787512331843262,
+  "cl_prec": 0.7569817395815199,
+  "cl_rec": 0.8920526096251531,
+  "cl_f1": 0.8180800480515615
+ }
+}
